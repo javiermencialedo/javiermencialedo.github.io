@@ -17,7 +17,7 @@ Previously, during my MSc in Biostatistics, I completed my practicum at Dr. Zahr
 
 **[DSI Talent Showcase 2027](https://datasciences.utoronto.ca/talent-showcase/)** (poster)  
 January 27, 2027, 2:00–6:00 pm · 700 University Ave, Toronto, ON  
-Presenting a poster on how true risk and recording changes in outcomes affect risk prediction models. [Register](https://luma.com/80kng33e)
+Presenting a poster on how true risk and recording changes in outcomes affect risk prediction models.
 
 ## Recent Highlights
 
