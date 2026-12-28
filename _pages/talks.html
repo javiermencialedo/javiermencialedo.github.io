@@ -1,16 +1,143 @@
 ---
-layout: archive
-title: "Talks and presentations"
+layout: single
+title: "Talks and Presentations"
 permalink: /talks/
 author_profile: true
 ---
 
-{% if site.talkmap_link == true %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 
-<p style="text-decoration:underline;"><a href="/talkmap.html">See a map of all the places I've given a talk!</a></p>
+<style>
+  #talk-map { height: 380px; border-radius: 6px; isolation: isolate; }
+  #talk-map .leaflet-popup-content { color: #222; font-size: 14px; }
+  .y2026 { background: #1e3765; }
+  .y2025 { background: #00796b; }
+  .y2024 { background: #b45309; }
+  .y2023 { background: #8e24aa; }
+  .map-dot { border: 2px solid #fff; border-radius: 50%; box-shadow: 0 1px 4px rgba(0,0,0,.5); color: #fff; font: 700 12px/20px sans-serif; text-align: center; }
+  .year-dot { display: inline-block; width: .6em; height: .6em; margin-right: .45em; border: 1px solid #fff; border-radius: 50%; }
+  .map-legend span { margin-right: .3em; }
+  .map-legend { margin-top: .6em; font-size: .85em; }
+</style>
 
-{% endif %}
+<div id="talk-map" role="region" aria-label="Map of talks: Orlando, Toronto, Vancouver, Halifax, Lisbon and Denver"></div>
+<p class="map-legend">
+  <span class="year-dot y2026"></span>2026 &nbsp;&nbsp;
+  <span class="year-dot y2025"></span>2025 &nbsp;&nbsp;
+  <span class="year-dot y2024"></span>2024 &nbsp;&nbsp;
+  <span class="year-dot y2023"></span>2023 &nbsp;&nbsp;
+  Numbers show presentations per city and year. Click a dot for details.
+</p>
 
-{% for post in site.talks reversed %}
-  {% include archive-single-talk.html %}
-{% endfor %}
+<script>
+  /* To add a talk: add a line with year, city, latitude, longitude, number of presentations, events */
+  var talks = [
+    [2026, "Orlando, FL", 28.54, -81.38, 3, "ACR Convergence"],
+    [2026, "Toronto, ON", 43.65, -79.38, 2, "IEEE EMBC<br>UHN Bombardier Research Rounds"],
+    [2026, "Vancouver, BC", 49.28, -123.12, 1, "WDPI Conference"],
+    [2026, "Halifax, NS", 44.65, -63.58, 2, "CRA Annual Scientific Meeting"],
+    [2026, "Lisbon, Portugal", 38.72, -9.14, 1, "15th European Lupus Meeting"],
+    [2025, "Toronto, ON", 43.65, -79.38, 2, "SUDS Showcase<br>SURP Research Day"],
+    [2025, "Denver, CO", 39.74, -104.99, 1, "SPSP Self and Identity Preconference"],
+    [2024, "Toronto, ON", 43.65, -79.38, 1, "Undergraduate Research Presentations"],
+    [2023, "Toronto, ON", 43.65, -79.38, 1, "ROP Poster Fair"]
+  ];
+  var map = L.map("talk-map", { scrollWheelZoom: false, zoomSnap: 0.25 });
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 12,
+    attribution: "&copy; <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors"
+  }).addTo(map);
+  map.fitBounds(talks.map(function (t) { return [t[2], t[3]]; }), { padding: [25, 25] });
+  talks.forEach(function (t) {
+    var sameCity = talks.filter(function (u) { return u[1] === t[1]; });
+    var shift = sameCity.indexOf(t) * 21;
+    L.marker([t[2], t[3]], {
+      title: t[1] + " " + t[0],
+      icon: L.divIcon({ className: "map-dot y" + t[0], html: String(t[4]), iconSize: [24, 24], iconAnchor: [12, 12 + shift], popupAnchor: [0, -10 - shift] })
+    }).addTo(map).bindPopup("<strong>" + t[1] + ", " + t[0] + "</strong><br>" + t[5]);
+  });
+</script>
+
+<h2><span class="year-dot y2026"></span>ACR Convergence 2026</h2>
+<p><em>American College of Rheumatology | Orlando, FL | November 2026</em>  LINKEDIN | <a href="https://www.linkedin.com/feed/update/urn:li:activity:7526416099937210369/">LinkedIn post</a> --></p>
+<ul>
+  <li><strong>Early Prediction of Work Disability in Systemic Lupus Erythematosus Using Machine Learning: An Early-Warning Model for Functional Decline</strong><br>
+  Oral presentation | Slides coming soon</li>
+  <li><strong>Work Disability in Systemic Lupus Erythematosus: A Systematic Review and Meta-Analysis of Contributing Factors and Return-to-Work Facilitators</strong><br>
+  Poster | PDF coming soon</li>
+  <li><strong>Employment Trajectories of Patients With Systemic Lupus Erythematosus and Factors Driving Transitions Between States</strong><br>
+  Poster | PDF coming soon | <a href="https://doi.org/10.1002/acr.80123">Paper</a></li>
+</ul>
+
+<h2><span class="year-dot y2026"></span>IEEE EMBC 2026</h2>
+<p><em>48th Annual International Conference of the IEEE Engineering in Medicine and Biology Society | Toronto, ON | July 2026</em><!-- LINKEDIN | <a href="PASTE-LINK-HERE">LinkedIn post</a> --></p>
+<ul>
+  <li><strong>Externally Validated Longitudinal GRU Model for Visit-Level 180-Day Mortality Risk in Metastatic Castration-Resistant Prostate Cancer</strong><br>
+  Poster | PDF coming soon | <a href="https://arxiv.org/abs/2601.20046">Preprint</a></li>
+</ul>
+
+<h2><span class="year-dot y2026"></span>WDPI 2026</h2>
+<p><em>7th International Work Disability Prevention and Integration Conference | Vancouver, BC | May 2026</em><!-- LINKEDIN | <a href="PASTE-LINK-HERE">LinkedIn post</a> --></p>
+<ul>
+  <li><strong>Predicting Early Workforce Departure in Systemic Lupus Erythematosus Patients: A Machine Learning Approach to Guide Early Clinical Intervention</strong><br>
+  Oral presentation, Patrick Loisel Award | Slides coming soon</li>
+</ul>
+
+<h2><span class="year-dot y2026"></span>CRA Annual Scientific Meeting 2026</h2>
+<p><em>Canadian Rheumatology Association | Halifax, NS | April 2026</em><!-- LINKEDIN | <a href="PASTE-LINK-HERE">LinkedIn post</a> --></p>
+<ul>
+  <li><strong>Predicting Work Disability in Systemic Lupus Erythematosus Patients: A Machine Learning Approach to Guide Early Clinical Intervention</strong><br>
+  Poster tour | PDF coming soon | <a href="https://doi.org/10.3899/jrheum.2026-0447.TOUR6D">Abstract</a></li>
+  <li><strong>Effects of Pharmacotherapy on Fibromyalgia Symptoms and Functional Outcomes in Systemic Lupus Erythematosus: A Moderation Analysis on a Multicenter Canadian Study</strong><br>
+  Poster | PDF coming soon | <a href="https://doi.org/10.3899/jrheum.2026-0447.91">Abstract</a></li>
+</ul>
+
+<h2><span class="year-dot y2026"></span>15th European Lupus Meeting</h2>
+<p><em>Lisbon, Portugal | March 2026</em><!-- LINKEDIN | <a href="PASTE-LINK-HERE">LinkedIn post</a> --></p>
+<ul>
+  <li><strong>Predicting Early Workforce Departure in Systemic Lupus Erythematosus Patients: A Machine Learning Approach to Guide Early Clinical Intervention</strong><br>
+  Poster | PDF coming soon</li>
+</ul>
+
+<h2><span class="year-dot y2026"></span>UHN Bombardier Research Rounds</h2>
+<p><em>Toronto, ON | March 2026</em><!-- LINKEDIN | <a href="PASTE-LINK-HERE">LinkedIn post</a> --></p>
+<ul>
+  <li><strong>Early Prediction of Work Disability in SLE Patients: Using Machine Learning to Model Labor Force Dropout to Guide Early Clinical Intervention</strong><br>
+  Oral presentation | <a href="/talks/BombardierMar2.pdf">View slides</a></li>
+</ul>
+
+<h2><span class="year-dot y2025"></span>SUDS Showcase 2025</h2>
+<p><em>Data Sciences Institute, University of Toronto | Toronto, ON | August 2025</em><!-- LINKEDIN | <a href="PASTE-LINK-HERE">LinkedIn post</a> --></p>
+<ul>
+  <li><strong>Early Prediction of Labour Force Dropout in SLE Patients: An LSTM Approach</strong><br>
+  Oral presentation | <a href="/files/JavierMenciaLedo.pdf">View slides</a></li>
+</ul>
+
+<h2><span class="year-dot y2025"></span>SURP Research Day 2025</h2>
+<p><em>Toronto, ON | August 2025</em><!-- LINKEDIN | <a href="PASTE-LINK-HERE">LinkedIn post</a> --></p>
+<ul>
+  <li><strong>Differential Chemotherapy Benefit in Triple-Negative Breast Cancer: Invasive Lobular vs. Ductal Carcinoma</strong><br>
+  Poster | <a href="/files/Javier_MenciaLedo_Poster.pptx">View PowerPoint</a></li>
+</ul>
+
+<h2><span class="year-dot y2025"></span>SPSP Self and Identity Preconference 2025</h2>
+<p><em>Society for Personality and Social Psychology | Denver, CO | February 2025</em><!-- LINKEDIN | <a href="PASTE-LINK-HERE">LinkedIn post</a> --></p>
+<ul>
+  <li><strong>To Conceal or Disclose? The Differential Role of Minority Stress in LGB Identity Concealment and Disclosure</strong><br>
+  Poster | <a href="/files/SPSP2025_self.pdf">View PDF</a></li>
+</ul>
+
+<h2><span class="year-dot y2024"></span>Undergraduate Research Presentations 2024</h2>
+<p><em>Department of Statistical Sciences, University of Toronto | Toronto, ON | August 2024</em></p>
+<ul>
+  <li><strong>Demonstrating the Feasibility of Automating Experimental Bias Evaluations Within Probabilistic Programming Frameworks</strong><br>
+  Undergraduate research presentation | <a href="/files/Relative_Belief%20(1).pdf">View slides</a></li>
+</ul>
+
+<h2><span class="year-dot y2023"></span>ROP Poster Fair 2023</h2>
+<p><em>Research Opportunities Program, University of Toronto | Toronto, ON | March 2023</em></p>
+<ul>
+  <li><strong>Exploring Population Dynamics: An Agent-Based Modelling Approach</strong><br>
+  Poster | <a href="/files/ROP_poster.pdf">View PDF</a></li>
+</ul>
