@@ -20,7 +20,8 @@ Click [here](http://javiermencialedo.github.io/files/JavierMenciaLedoCVSep26.pdf
 
 <span class="anchor" id="Research Experience"></span>
 ### Research Experience
-- *2026.05 - Present* AstraZeneca Canada, Oncology Outcomes Research
+- *2026.09 - Present* University Health Network, Toronto Western Hospital
+- *2026.05 - 2026.12* AstraZeneca Canada, Oncology Outcomes Research
 - *2025.10 - 2026.04* HIVE Lab, Institute of Health Policy, Management and Evaluation, supervised by Dr. Zahra Shakeri
 - *2024.09 - 2026.04* ReSTORE Lab, Faculty of Medicine, supervised by Prof. Nowrouzi-Kia
 - *2025.06 - 2025.08* Women's College Hospital, supervised by Dr. David Lim
