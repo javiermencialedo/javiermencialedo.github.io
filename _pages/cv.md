@@ -29,6 +29,9 @@ Click [here](http://javiermencialedo.github.io/files/JavierMenciaLedoCVSep26.pdf
 - *2024.05 - 2024.12* Department of Statistics, supervised by Prof. Scott Schwartz
 - *2023.08 - 2024.04* COBWEB Lab, Department of Environmental Studies, supervised by Prof. Brad Bass
 
+### Teaching Experience
+- *Winter 2027* TA for STA130: An Introduction to Statistical Reasoning and Data Science, Department of Statistical Sciences, University of Toronto
+- 
 <span class="anchor" id="Internships"></span>
 ### Honors and Awards
 - *2026* Patrick Loisel Award at WDPI 2026 [750CAD]
